@@ -76,7 +76,7 @@ Notebooks are pre-populated with output cells for ease of review. To re-run note
 ---
 
 ## Downloading input data files 
- To re-run the Jupyter notebooks, [`input` data](s3://lsp-public-data/baker-2025-vae/) must first be downloaded from our public Amazon S3 bucket into the the top-level directory of the cloned repository by running the `download.py` script located in the `src` folder from the top-level of the repository. In addition to the required data, this script will also download a folder containing precomputed output files for at-a-glance ease of reference (`output_reference`):
+ Re-run Jupyter notebooks DOWNLOAD [`input` data](s3://lsp-public-data/baker-2025-vae/) from our public Amazon S3 bucket into the the top-level directory of the cloned repository by running the `download.py` script located in the `src` folder from the top-level of the repository. In addition to the required data, this script will also download a folder containing precomputed output files for at-a-glance ease of reference (`output_reference`):
 ```bash
 # from the top-level directory of the cloned vae-paper GitHub repository
 python src/download.py
@@ -84,21 +84,24 @@ python src/download.py
 ```
  Note: ~335GB of storage space is required to download the complete file set.
 
- To re-run any of the Jupyter notebooks, double click on a notebook filename at the left of the screen to open the corresponding notebook at the right. Next click the double-arrow button at the top of the notebook interface to restart the kernel and run all of the code cells. Notebook output is saved to a folder called `output` in the top-level directory of the repository.  
+ To re-run Jupyter notebooks, double click on a notebook filename at the left of the screen to open the corresponding notebook at the right. Next click the double-arrow button at the top of the notebook interface to restart the kernel and run all of the code cells. Notebook output is saved to a folder called `output` in the top-level directory of the repository.  
 
 ---
 
-## MORPHӔUS source code and demo
+## MORPHӔUS demo
 
-[MORPHÆUS source code](https://github.com/labsyspharm/vae) is freely available for academic re-use under the MIT license on GitHub.
+[MORPHÆUS](https://github.com/labsyspharm/vae) is freely available for academic re-use under the MIT license on GitHub.
 
 
-To run the MORPHÆUS pipeline demonstration, `input` data files whose names begin with `CyCIF-1A` must first be downloaded. These correspond to the first ten files downloaded after running the `download.py` script above; the remaining files are not required for the MORPHÆUS demo, so the download process can be terminated once these are obtained. Next, navigate to the demo directory in the cloned repository and run the following command:
+REVISE HERE: To run the pipeline demon, `input` data files whose names begin with `CyCIF-1A` must first be downloaded. These correspond to the first ten files downloaded after running the `download.py` script above; the remaining files are not required for the MORPHÆUS demo, so the download process can be terminated once these are obtained. Next, navigate to the demo directory in the cloned repository and run the following command:
 ```bash
 # from the demo directory
+cd demo
 vae config.yml
 ```
-This will execute the pipeline on 13x13um image patches from the CyCIF-1A image presented in the paper, demonstrating all major modules ranging from single-cell sampling and image patch cropping, to VAE model training, plot visualization, and concept saliency analysis. Depending on the size of images, the cutting and storage of image patches generated in the `RUN_CELLCUTTER` module can be memory limiting; a minimum of 32GB RAM is required to run this demo without having to alter the `cache_size_cellcutter` and `cells_per_chunk` parameters in the MORPHÆUS configuration file (`config.yml`). If sufficient memory is available, the `cache_size_cellcutter` parameter can be increased beyond 32000 MB (the size of the `CyCIF-1A` image) to load the entire image file into RAM. This will allow the `RUN_CELLCUTTER` module to execute significantly faster by avoiding repeat reads from disk. Additionally, by decreasing the `percent_cells` configuration parameter (e.g., from 1.0 --> 0.1), the demo can be run on a subset of the total cells in the `CyCIF-1A` image, which will substantially reduce the time required to crop image patches. Demo output is saved to `demo/VAE13/`.
+This will execute the pipeline on 13x13um image patches from the CyCIF-1A image presented in the paper, demonstrating all major modules ranging from single-cell sampling and image patch cropping, to VAE model training, plot visualization, and concept saliency analysis. 
+
+Depending on the size of images, the cutting and storage of image patches generated in the `RUN_CELLCUTTER` module can be memory limiting; a minimum of 32GB RAM is required to run this demo without having to alter the `cache_size_cellcutter` and `cells_per_chunk` parameters in the MORPHÆUS configuration file (`config.yml`). If sufficient memory is available, the `cache_size_cellcutter` parameter can be increased beyond 32000 MB (the size of the `CyCIF-1A` image) to load the entire image file into RAM. This will allow the `RUN_CELLCUTTER` module to execute significantly faster by avoiding repeat reads from disk. Additionally, by decreasing the `percent_cells` configuration parameter (e.g., from 1.0 --> 0.1), the demo can be run on a subset of the total cells in the `CyCIF-1A` image, which will substantially reduce the time required to crop image patches. Demo output is saved to `demo/VAE13/`.
 
 For convenience, lightly pre-trained encoder and decoder networks are provided such that the pipeline skips the VAE training module. For those interested in training a model from scratch, simply add a `#` to the beginning of the `encoder.hdf5` and `decoder.hdf5` filenames in `demo/VAE13/6_train_vae/` before running the pipeline; do the same for the TRAIN_VAE.txt checkpoint file in `demo/VAE13/checkpoints/`. When training on CPUs using relatively modern machines, epochs are estimated to complete in about 5 minutes each; training may be accelerated greatly using GPU resources. 
 

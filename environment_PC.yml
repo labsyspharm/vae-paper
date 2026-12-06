@@ -10,7 +10,6 @@ dependencies:
   - ipython
   - ipywidgets
   - "blas=*=openblas" # force scipy to use OpenBlAS to avoid PC conflict with Tensorflow
-  - scipy
   - pillow
   - matplotlib 
   - napari['all']
