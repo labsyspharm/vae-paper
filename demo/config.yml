@@ -37,7 +37,7 @@ AAD: False  # the parameter is currently under development and not intended for 
 AAD_model_path: ""
 # if AAD is TRUE, path to automated artifact detection model
 
-percent_cells: 0.5
+percent_cells: 0.15
 # fraction of cells in the spatial feature table (CSV at csv_path) to perform weighted random sample on according to cluster abundance
 
 bins: 75
@@ -82,17 +82,14 @@ training_epochs: 500
 lasso_vector_tool: False
 # toggle to use lasso vector tool to visualize clusters of image patch learned reconstructions
 
-cluster_full_dataset: True
-# whether to perform UMAP embedding and HDBSCAN clustering on combined training, validation, and test data (otherwise a sample of data whose size is specified by "clustering_sample_size" will be used)
-
-clustering_sample_size: 1000
-# sample size for clustering when "cluster_full_dataset" is False
-
 embedding_algorithm: UMAP
 # UMAP or TSNE
 
-hdbscan_min_cluster_size: 501
-# the smallest size grouping to be consider an HDBSCAN cluster
+leiden_k: 30
+# (int) number of nearest neighbors for leiden community detection 
+
+leiden_r: 1.0
+# (float) leiden clustering resolution parameter, larger values tend to yieled more clusters
 
 scatter_point_size: 5.0
 # size of scatter points in encode_images.py module

@@ -3,6 +3,8 @@ import botocore
 import pathlib
 import tqdm
 
+# FIRST TEN FILES ONLY 
+
 bucket = 'lsp-public-data'
 
 base = pathlib.Path(__file__).resolve().parent.parent
