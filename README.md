@@ -76,7 +76,7 @@ Notebooks are pre-populated with output cells for ease of review. To re-run note
 ---
 
 ## Downloading input data files 
- Re-run Jupyter notebooks DOWNLOAD [`input` data](s3://lsp-public-data/baker-2025-vae/) from our public Amazon S3 bucket into the the top-level directory of the cloned repository by running the `download.py` script located in the `src` folder from the top-level of the repository. In addition to the required data, this script will also download a folder containing precomputed output files for at-a-glance ease of reference (`output_reference`):
+ Re-run Jupyter notebooks download [`input` data](s3://lsp-public-data/baker-2025-vae/) from our public Amazon S3 bucket into the the top-level directory of the cloned repository by running the `download.py` script located in the `src` folder from the top-level of the repository. In addition to the required data, this script will also download a folder containing precomputed output files for at-a-glance ease of reference (`output_reference`):
 ```bash
 # from the top-level directory of the cloned vae-paper GitHub repository
 python src/download.py
@@ -93,7 +93,7 @@ python src/download.py
 [MORPHÆUS](https://github.com/labsyspharm/vae) is freely available for academic re-use under the MIT license on GitHub.
 
 
-REVISE HERE: To run the pipeline demon, `input` data files whose names begin with `CyCIF-1A` must first be downloaded. These correspond to the first ten files downloaded after running the `download.py` script above; the remaining files are not required for the MORPHÆUS demo, so the download process can be terminated once these are obtained. Next, navigate to the demo directory in the cloned repository and run the following command:
+To run the pipeline demo, `input` data files whose names begin with `CyCIF-1A` must first be downloaded. These correspond to the first ten files downloaded after running the `download.py` script above; the remaining files are not required for the MORPHÆUS demo, so the download process can be terminated once these are obtained. Next, navigate to the demo directory in the cloned repository and run the following command:
 ```bash
 # from the demo directory
 cd demo
