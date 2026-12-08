@@ -61,7 +61,7 @@ conda activate morphaeus
 # PC
 conda env create -f environment_PC.yml
 conda activate morphaeus
-pip install git+https://github.com/labsyspharm/vae.git@v0.0.7
+pip install git+https://github.com/labsyspharm/vae.git@v0.0.8
 
 ```
 
